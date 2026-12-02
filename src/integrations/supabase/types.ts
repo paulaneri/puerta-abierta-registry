@@ -29,6 +29,7 @@ export type Database = {
           titulo: string
           updated_at: string
         }
+        ComputedFields: never
         Insert: {
           creado_por: string
           created_at?: string
@@ -79,6 +80,7 @@ export type Database = {
           nombre: string
           updated_at: string
         }
+        ComputedFields: never
         Insert: {
           creado_por?: string | null
           created_at?: string
@@ -114,6 +116,7 @@ export type Database = {
           suplente_id: string | null
           updated_at: string
         }
+        ComputedFields: never
         Insert: {
           created_at?: string
           id?: string
@@ -168,6 +171,7 @@ export type Database = {
           nombre: string
           updated_at: string
         }
+        ComputedFields: never
         Insert: {
           activo?: boolean
           creado_por?: string | null
@@ -209,6 +213,7 @@ export type Database = {
           tramites: Json | null
           updated_at: string
         }
+        ComputedFields: never
         Insert: {
           archivado?: boolean
           articulacion_instituciones?: string | null
@@ -274,6 +279,7 @@ export type Database = {
           telefono: string | null
           updated_at: string
         }
+        ComputedFields: never
         Insert: {
           apellido?: string | null
           cargo?: string | null
@@ -329,6 +335,7 @@ export type Database = {
           reunion_id: string
           updated_at: string
         }
+        ComputedFields: never
         Insert: {
           created_at?: string
           disponible?: boolean
@@ -376,6 +383,7 @@ export type Database = {
           profesional2_id: string
           updated_at: string
         }
+        ComputedFields: never
         Insert: {
           activa?: boolean
           archivado?: boolean
@@ -445,6 +453,7 @@ export type Database = {
           telefono: string | null
           updated_at: string
         }
+        ComputedFields: never
         Insert: {
           activo?: boolean | null
           apellido: string
@@ -492,6 +501,7 @@ export type Database = {
           nombre: string
           updated_at: string
         }
+        ComputedFields: never
         Insert: {
           color?: string | null
           creado_por?: string | null
@@ -528,6 +538,7 @@ export type Database = {
           titulo: string
           updated_at: string
         }
+        ComputedFields: never
         Insert: {
           creado_por?: string | null
           created_at?: string
@@ -575,6 +586,7 @@ export type Database = {
           orden: number | null
           url: string
         }
+        ComputedFields: never
         Insert: {
           album_id: string
           creado_por?: string | null
@@ -621,6 +633,7 @@ export type Database = {
           monto: number
           updated_at: string
         }
+        ComputedFields: never
         Insert: {
           archivado?: boolean
           categoria: string
@@ -662,6 +675,7 @@ export type Database = {
           nombre: string
           updated_at: string
         }
+        ComputedFields: never
         Insert: {
           activo?: boolean
           creado_por?: string | null
@@ -699,7 +713,7 @@ export type Database = {
           fecha_nacimiento: string | null
           fecha_primer_contacto: string | null
           hijos: boolean | null
-          hijos_detalle: Json
+          hijos_detalle: NonNullable<Json>
           id: string
           llamadas_realizadas: number | null
           llamadas_recibidas: number | null
@@ -721,6 +735,7 @@ export type Database = {
           vivienda_contrato: string | null
           vivienda_tipo: string | null
         }
+        ComputedFields: never
         Insert: {
           acompanamientos?: Json | null
           alfabetizada?: boolean | null
@@ -739,7 +754,7 @@ export type Database = {
           fecha_nacimiento?: string | null
           fecha_primer_contacto?: string | null
           hijos?: boolean | null
-          hijos_detalle?: Json
+          hijos_detalle?: NonNullable<Json>
           id?: string
           llamadas_realizadas?: number | null
           llamadas_recibidas?: number | null
@@ -779,7 +794,7 @@ export type Database = {
           fecha_nacimiento?: string | null
           fecha_primer_contacto?: string | null
           hijos?: boolean | null
-          hijos_detalle?: Json
+          hijos_detalle?: NonNullable<Json>
           id?: string
           llamadas_realizadas?: number | null
           llamadas_recibidas?: number | null
@@ -812,6 +827,7 @@ export type Database = {
           nombre: string
           updated_at: string
         }
+        ComputedFields: never
         Insert: {
           activa?: boolean
           creado_por?: string | null
@@ -839,6 +855,7 @@ export type Database = {
           nombre: string | null
           updated_at: string
         }
+        ComputedFields: never
         Insert: {
           apellido?: string | null
           created_at?: string
@@ -871,6 +888,7 @@ export type Database = {
           semana_numero: number
           updated_at: string
         }
+        ComputedFields: never
         Insert: {
           ano: number
           creado_por?: string | null
@@ -913,9 +931,10 @@ export type Database = {
           participantes: string[] | null
           profesional_responsable: string | null
           resultados: string | null
-          ubicaciones: Json
+          ubicaciones: NonNullable<Json>
           updated_at: string
         }
+        ComputedFields: never
         Insert: {
           actividad: string
           archivado?: boolean
@@ -929,7 +948,7 @@ export type Database = {
           participantes?: string[] | null
           profesional_responsable?: string | null
           resultados?: string | null
-          ubicaciones?: Json
+          ubicaciones?: NonNullable<Json>
           updated_at?: string
         }
         Update: {
@@ -945,7 +964,7 @@ export type Database = {
           participantes?: string[] | null
           profesional_responsable?: string | null
           resultados?: string | null
-          ubicaciones?: Json
+          ubicaciones?: NonNullable<Json>
           updated_at?: string
         }
         Relationships: []
@@ -957,6 +976,7 @@ export type Database = {
           role: Database["public"]["Enums"]["app_role"]
           user_id: string
         }
+        ComputedFields: never
         Insert: {
           created_at?: string
           id?: string

@@ -157,6 +157,17 @@ export const VERSIONS: AppVersion[] = [
       "Aviso claro si la sesión no se puede verificar, sin dejar la pantalla cargando",
     ],
   },
+  {
+    version: "1.4.4",
+    date: "2026-12-02",
+    title: "Asignación manual de roles de reuniones",
+    description: "Las personas elegidas manualmente se conservan y la rotación solo completa los roles vacíos.",
+    type: "hotfix",
+    changes: [
+      "Las asignaciones manuales ya no se reemplazan al recargar Roles de Reuniones",
+      "La rotación automática respeta los roles existentes y completa solo los faltantes",
+    ],
+  },
   // {
   //   version: "1.4.0",
   //   date: "2026-XX-XX",

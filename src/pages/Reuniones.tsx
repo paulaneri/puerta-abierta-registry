@@ -118,12 +118,11 @@ const Reuniones = () => {
       ) {
         autoFixInProgressRef.current = true;
 
-        // Si solo hay problemas desde octubre, recalcular únicamente desde allí
+        // Mantener todas las asignaciones existentes como fijas. El cálculo
+        // automático completa únicamente los roles vacíos y no pisa cambios manuales.
         const soloOctubre = corregirDesdeOctubre && !hayRolesSinAsignar && !hayRepeticionConsecutiva;
         const startIdx = soloOctubre ? idxOctubre : 0;
-        const reunionesParaCalculo = reunionesActivasOrdenadas.map((r, idx) =>
-          idx >= startIdx ? { ...r, asignaciones: [] } : r
-        );
+        const reunionesParaCalculo = reunionesActivasOrdenadas;
 
         const nuevasAsignacionesTodas = calcularAsignacionesAutomaticas(
           reunionesParaCalculo,
@@ -131,29 +130,38 @@ const Reuniones = () => {
           disponibilidadMap,
           startIdx > 0 ? reunionesParaCalculo[startIdx].id : undefined
         );
-        const idsActivas = reunionesActivasOrdenadas.slice(startIdx).map(r => r.id);
-        const nuevasAsignaciones = new Map(
-          [...nuevasAsignacionesTodas].filter(([id]) => idsActivas.includes(id))
-        );
-        const okDelete = await reunionesStore.eliminarAsignacionesMultiples(idsActivas);
-        if (okDelete) {
-          const asignacionesParaInsertar: { reunion_id: string; profesional_id: string; rol: RolReunion }[] = [];
-          nuevasAsignaciones.forEach((asigs, reunionId) => {
-            asignacionesParaInsertar.push({ reunion_id: reunionId, profesional_id: asigs.reflexion, rol: 'reflexion' });
-            asignacionesParaInsertar.push({ reunion_id: reunionId, profesional_id: asigs.coordinacion, rol: 'coordinacion' });
-            asignacionesParaInsertar.push({ reunion_id: reunionId, profesional_id: asigs.acta, rol: 'acta' });
-          });
+        const reunionesCambiadas = reunionesActivasOrdenadas.slice(startIdx).filter(r => {
+          const nuevas = nuevasAsignacionesTodas.get(r.id);
+          if (!nuevas) return false;
+          return ROLES.some(rol =>
+            r.asignaciones.find(a => a.rol === rol)?.profesional_id !== nuevas[rol]
+          );
+        });
+        const idsCambio = reunionesCambiadas.map(r => r.id);
 
-          const okInsert = await reunionesStore.asignarRolesMultiples(asignacionesParaInsertar);
-          if (!okInsert) {
-            toast.error('No se pudo corregir la asignación automática de roles');
+        if (idsCambio.length > 0) {
+          const okDelete = await reunionesStore.eliminarAsignacionesMultiples(idsCambio);
+          if (okDelete) {
+            const asignacionesParaInsertar: { reunion_id: string; profesional_id: string; rol: RolReunion }[] = [];
+            idsCambio.forEach(reunionId => {
+              const asigs = nuevasAsignacionesTodas.get(reunionId)!;
+              ROLES.forEach(rol => {
+                if (asigs[rol]) {
+                  asignacionesParaInsertar.push({ reunion_id: reunionId, profesional_id: asigs[rol], rol });
+                }
+              });
+            });
+
+            const okInsert = await reunionesStore.asignarRolesMultiples(asignacionesParaInsertar);
+            if (!okInsert) {
+              toast.error('No se pudo corregir la asignación automática de roles');
+            } else {
+              reunionesData = await reunionesStore.getReuniones(ano);
+              toast.success('Se completaron los roles que estaban sin asignar');
+            }
           } else {
-            // Releer ya corregido
-            reunionesData = await reunionesStore.getReuniones(ano);
-            toast.success('Roles corregidos automáticamente');
+            toast.error('No se pudieron limpiar asignaciones para recalcular');
           }
-        } else {
-          toast.error('No se pudieron limpiar asignaciones para recalcular');
         }
 
         autoFixInProgressRef.current = false;

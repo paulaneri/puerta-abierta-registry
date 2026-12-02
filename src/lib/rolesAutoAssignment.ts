@@ -409,24 +409,66 @@ export const calcularRotacionJusta = (
 
   for (let i = startIndex; i < reunionesOrdenadas.length; i++) {
     const reunion = reunionesOrdenadas[i];
+
+    // Las asignaciones existentes son puntos fijos: pueden haber sido elegidas
+    // manualmente y nunca deben reemplazarse durante una recarga o recálculo.
+    const fijas: Partial<Record<RolReunion, string>> = {};
+    const profesionalesFijos = new Set<string>();
+    reunion.asignaciones.forEach(a => {
+      if (fijas[a.rol] || profesionalesFijos.has(a.profesional_id)) return;
+      fijas[a.rol] = a.profesional_id;
+      profesionalesFijos.add(a.profesional_id);
+    });
+
+    if (ROLES.every(rol => fijas[rol])) {
+      const asig = {
+        reflexion: fijas.reflexion!,
+        coordinacion: fijas.coordinacion!,
+        acta: fijas.acta!,
+      };
+      resultado.set(reunion.id, asig);
+      registrar(asig);
+      continue;
+    }
+
     if (orden) {
       const k = i - startIndex;
       const disp0 = disponibilidadPorReunion.get(reunion.id);
-      const prop = ROLES.map((_, ri) => orden![(3 * k + ri) % N]);
-      if (!disp0 || prop.every(p => disp0.has(p))) {
-        const asig = { reflexion: prop[0], coordinacion: prop[1], acta: prop[2] };
+      const propuesta: Partial<Record<RolReunion, string>> = { ...fijas };
+      const elegidos = new Set(profesionalesFijos);
+      let valida = true;
+
+      ROLES.forEach((rol, ri) => {
+        if (propuesta[rol]) return;
+        const pid = orden![(3 * k + ri) % N];
+        if (semanaAnterior.has(pid) || elegidos.has(pid) || (disp0 && !disp0.has(pid))) {
+          valida = false;
+          return;
+        }
+        propuesta[rol] = pid;
+        elegidos.add(pid);
+      });
+
+      if (valida && ROLES.every(rol => propuesta[rol])) {
+        const asig = {
+          reflexion: propuesta.reflexion!,
+          coordinacion: propuesta.coordinacion!,
+          acta: propuesta.acta!,
+        };
         resultado.set(reunion.id, asig);
         registrar(asig);
         continue;
       }
     }
+
     const disp = disponibilidadPorReunion.get(reunion.id);
     let pool = disp ? ids.filter(id => disp.has(id)) : ids.slice();
     if (pool.length < 3) pool = ids.slice();
+    const opciones = ROLES.map(rol => fijas[rol] ? [fijas[rol]!] : pool);
 
     let mejor: string[] | null = null;
     let mejorPuntaje = Infinity;
-    for (const a of pool) for (const b of pool) for (const c of pool) {
+    for (const a of opciones[0]) for (const b of opciones[1]) for (const c of opciones[2]) {
       if (a === b || a === c || b === c) continue;
       const elegidos = [a, b, c];
       let p = 0;

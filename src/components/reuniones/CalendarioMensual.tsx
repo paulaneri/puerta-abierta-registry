@@ -433,21 +433,13 @@ export const CalendarioMensual = ({
       return;
     }
 
-    // 1) Actualizar / crear la asignación del rol
-    if (asignacionActual) {
-      const ok = await reunionesStore.actualizarAsignacion(asignacionActual.id, {
-        profesional_id: nuevoProfesionalId
-      });
-      if (!ok) {
-        toast.error('No se pudo guardar el cambio');
-        return;
-      }
-    } else {
-      const ok = await reunionesStore.asignarRol(reunion.id, nuevoProfesionalId, rol);
-      if (!ok) {
-        toast.error('No se pudo guardar el cambio');
-        return;
-      }
+    // 1) Guardar la persona elegida. Se actualiza por reunión + rol (el id de la
+    //    fila puede quedar viejo si la rotación automática regeneró las asignaciones)
+    //    y se verifica que el cambio haya quedado realmente guardado.
+    const guardado = await reunionesStore.fijarAsignacion(reunion.id, rol, nuevoProfesionalId);
+    if (!guardado.ok) {
+      toast.error(`No se pudo guardar el cambio: ${guardado.motivo || 'el servidor no confirmó la asignación'}`);
+      return;
     }
 
     // 2) Verificar reunión siguiente: si esa persona tiene un rol ahí,

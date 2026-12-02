@@ -219,6 +219,60 @@ export const reunionesStore = {
     }
   },
 
+  // Fija la persona de un rol en una reunión (cambio manual).
+  // Actualiza por reunión + rol en vez de por id, porque el id puede quedar
+  // viejo si la rotación automática regeneró las filas; si no encuentra la fila,
+  // la crea. Siempre verifica que el cambio haya quedado guardado y, si no,
+  // devuelve el motivo para poder avisar en pantalla.
+  fijarAsignacion: async (
+    reunion_id: string,
+    rol: RolReunion,
+    profesional_id: string
+  ): Promise<{ ok: boolean; motivo?: string }> => {
+    try {
+      const { data: actualizadas, error: errorUpdate } = await supabase
+        .from('asignaciones_roles')
+        .update({ profesional_id })
+        .eq('reunion_id', reunion_id)
+        .eq('rol', rol)
+        .select();
+
+      if (errorUpdate) {
+        return { ok: false, motivo: errorUpdate.message || 'No se pudo guardar el cambio' };
+      }
+
+      if ((actualizadas || []).length > 0) {
+        if ((actualizadas || []).some(a => a.profesional_id === profesional_id)) {
+          return { ok: true };
+        }
+        return { ok: false, motivo: 'El cambio no se guardó: el servidor devolvió otra persona' };
+      }
+
+      // No había ninguna fila para ese rol: crearla.
+      const { data: creada, error: errorInsert } = await supabase
+        .from('asignaciones_roles')
+        .insert({
+          reunion_id,
+          profesional_id,
+          rol,
+          presente: true
+        })
+        .select();
+
+      if (errorInsert) {
+        return { ok: false, motivo: errorInsert.message || 'No se pudo guardar el cambio' };
+      }
+
+      if ((creada || []).length === 0) {
+        return { ok: false, motivo: 'El cambio no se guardó en el servidor' };
+      }
+
+      return { ok: true };
+    } catch (error: any) {
+      return { ok: false, motivo: error?.message || 'Error inesperado al guardar el cambio' };
+    }
+  },
+
   actualizarAsignacion: async (id: string, updates: Partial<AsignacionRol>): Promise<boolean> => {
     try {
       const { error } = await supabase

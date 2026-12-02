@@ -168,6 +168,17 @@ export const VERSIONS: AppVersion[] = [
       "La rotación automática respeta los roles existentes y completa solo los faltantes",
     ],
   },
+  {
+    version: "1.4.5",
+    date: "2026-12-02",
+    title: "Guardado verificado de la asignación manual de roles",
+    description: "El cambio manual de una persona en Roles de Reuniones se guarda por reunión y rol, y se comprueba que haya quedado guardado.",
+    type: "hotfix",
+    changes: [
+      "La persona elegida se guarda por reunión y rol, sin depender del identificador de la fila",
+      "Si el servidor no confirma el cambio, aparece un cartel con el motivo",
+    ],
+  },
   // {
   //   version: "1.4.0",
   //   date: "2026-XX-XX",

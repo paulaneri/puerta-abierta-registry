@@ -15,6 +15,11 @@ export interface Novedad {
 
 export const NOVEDADES: Novedad[] = [
   {
+    id: "2026-12-02-asignacion-manual-verificada",
+    fecha: "2026-12-02",
+    mensaje: "Al cambiar una persona en Roles de Reuniones, la aplicación comprueba que el cambio haya quedado guardado; si no se pudo, aparece un cartel con el motivo.",
+  },
+  {
     id: "2026-12-02-asignacion-manual-reuniones",
     fecha: "2026-12-02",
     mensaje: "En Roles de Reuniones, las personas que asignes manualmente ahora quedan guardadas y no son reemplazadas por la rotación automática.",

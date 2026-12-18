@@ -5,7 +5,9 @@ import { Input } from '@/components/ui/input';
 import { Label } from '@/components/ui/label';
 import { toast } from 'sonner';
 import { Eye, EyeOff, Copy, Check, RefreshCw } from 'lucide-react';
-import { supabase } from '@/integrations/supabase/client';
+import { supabase, isPhpBackend } from '@/integrations/supabase/client';
+
+const PHP_API_URL = import.meta.env.VITE_PHP_API_URL || '/api';
 
 interface Props {
   open: boolean;
@@ -50,13 +52,31 @@ export function CambiarPasswordDialog({ open, onOpenChange, userId, userEmail }:
 
     setGuardando(true);
     try {
-      const { data, error } = await supabase.functions.invoke('admin-set-password', {
-        body: { userId, password },
-      });
+      if (isPhpBackend) {
+        // Servidor propio: la contraseña se cambia en la base de datos propia.
+        const { data: { session } } = await supabase.auth.getSession();
+        const res = await fetch(`${PHP_API_URL}/auth/admin-set-password`, {
+          method: 'POST',
+          headers: {
+            'Content-Type': 'application/json',
+            'Authorization': `Bearer ${session?.access_token ?? ''}`,
+          },
+          body: JSON.stringify({ userId, password }),
+        });
+        const json = await res.json().catch(() => ({} as any));
+        if (!res.ok || json?.error) {
+          toast.error(json?.error || 'Error al cambiar la contraseña');
+          return;
+        }
+      } else {
+        const { data, error } = await supabase.functions.invoke('admin-set-password', {
+          body: { userId, password },
+        });
 
-      if (error || (data as any)?.error) {
-        toast.error((data as any)?.error || error?.message || 'Error al cambiar la contraseña');
-        return;
+        if (error || (data as any)?.error) {
+          toast.error((data as any)?.error || error?.message || 'Error al cambiar la contraseña');
+          return;
+        }
       }
 
       toast.success(`Contraseña actualizada para ${userEmail}`);

@@ -179,6 +179,17 @@ export const VERSIONS: AppVersion[] = [
       "Si el servidor no confirma el cambio, aparece un cartel con el motivo",
     ],
   },
+  {
+    version: "1.4.6",
+    date: "2026-12-18",
+    title: "Cambio de contraseña en el servidor propio",
+    description: "Cambiar la contraseña de una persona desde Administración funciona también cuando la aplicación usa tu propia base de datos.",
+    type: "hotfix",
+    changes: [
+      "El cambio de contraseña se hace en la base de datos propia, sin depender de Supabase",
+      "Solo un administrador puede cambiarla, y el aviso dice el motivo si no se pudo",
+    ],
+  },
   // {
   //   version: "1.4.0",
   //   date: "2026-XX-XX",

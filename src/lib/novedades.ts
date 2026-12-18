@@ -15,6 +15,11 @@ export interface Novedad {
 
 export const NOVEDADES: Novedad[] = [
   {
+    id: "2026-12-18-cambio-password-servidor-propio",
+    fecha: "2026-12-18",
+    mensaje: "Cambiar la contraseña de una persona desde Administración ahora funciona también con tu propia base de datos, sin depender de Supabase.",
+  },
+  {
     id: "2026-12-02-asignacion-manual-verificada",
     fecha: "2026-12-02",
     mensaje: "Al cambiar una persona en Roles de Reuniones, la aplicación comprueba que el cambio haya quedado guardado; si no se pudo, aparece un cartel con el motivo.",

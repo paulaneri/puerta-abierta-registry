@@ -32,6 +32,9 @@ switch ($action) {
     case 'signout':
         handleSignout();
         break;
+    case 'admin-set-password':
+        handleAdminSetPassword($input);
+        break;
     default:
         http_response_code(404);
         echo json_encode(['error' => 'Endpoint no encontrado']);
@@ -210,6 +213,45 @@ function handleGetUser() {
             ]
         ]
     ]);
+}
+
+function handleAdminSetPassword($input) {
+    $user = require_auth();
+    $db = getDB();
+
+    // El rol se verifica en la base, no en el token, para que un cambio de
+    // perfil tenga efecto inmediato.
+    $stmt = $db->prepare("SELECT role FROM user_roles WHERE user_id = ?");
+    $stmt->execute([$user['sub']]);
+    $row = $stmt->fetch();
+    if (($row['role'] ?? '') !== 'administrador') {
+        http_response_code(403);
+        echo json_encode(['error' => 'Solo un administrador puede cambiar contraseñas']);
+        return;
+    }
+
+    $userId = trim($input['userId'] ?? '');
+    $password = $input['password'] ?? '';
+
+    if (!$userId || strlen($password) < 8) {
+        http_response_code(400);
+        echo json_encode(['error' => 'La contraseña debe tener al menos 8 caracteres']);
+        return;
+    }
+
+    $stmt = $db->prepare("SELECT id FROM auth_users WHERE id = ?");
+    $stmt->execute([$userId]);
+    if (!$stmt->fetch()) {
+        http_response_code(404);
+        echo json_encode(['error' => 'La persona no existe']);
+        return;
+    }
+
+    $hashed = password_hash($password, PASSWORD_BCRYPT);
+    $stmt = $db->prepare("UPDATE auth_users SET encrypted_password = ?, updated_at = NOW() WHERE id = ?");
+    $stmt->execute([$hashed, $userId]);
+
+    echo json_encode(['success' => true]);
 }
 
 function generateUUID() {

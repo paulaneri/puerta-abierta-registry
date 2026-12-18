@@ -190,6 +190,18 @@ export const VERSIONS: AppVersion[] = [
       "Solo un administrador puede cambiarla, y el aviso dice el motivo si no se pudo",
     ],
   },
+  {
+    version: "1.4.7",
+    date: "2026-12-18",
+    title: "Preparación para la base de datos propia",
+    description: "Compilación específica para PHP/MySQL con comprobaciones antes de subir al hosting. El traslado de datos se realiza por separado.",
+    type: "hotfix",
+    changes: [
+      "Preparación del sitio y los servicios PHP en una misma carpeta",
+      "Comprobación de que la compilación usa /api y no la conexión de Supabase",
+      "Se preservan la configuración privada y los archivos existentes; no se ejecutan importaciones automáticamente",
+    ],
+  },
   // {
   //   version: "1.4.0",
   //   date: "2026-XX-XX",

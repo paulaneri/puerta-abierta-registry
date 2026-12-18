@@ -1,6 +1,8 @@
-# Corrección de asignación manual en Roles de Reuniones
+# Guardado en la base propia
 
-- [x] Conservar las personas asignadas manualmente al recargar la pantalla.
-- [x] Completar automáticamente solo los roles vacíos, sin reemplazar los existentes.
-- [x] Agregar y ejecutar pruebas de conservación y completado de roles.
-- [x] Registrar la corrección como versión 1.4.4 y verificar la aplicación.
+- [x] Confirmar que el sitio online usa Supabase y que el servicio PHP no está disponible.
+- [x] Consultar cantidades de registros de origen sin modificarlos.
+- [ ] Preparar y comprobar una compilación exclusiva para PHP que preserve configuración y archivos existentes.
+- [ ] Comparar el esquema MySQL: espera el archivo «Solo estructura» solicitado a la usuaria.
+- [ ] Preparar el traslado de registros, cuentas y archivos: espera la comparación del esquema y el acceso de la usuaria al hosting.
+- [ ] Subir, importar y verificar un guardado real en MySQL: espera la instalación en el hosting; no hay acceso directo desde este entorno.

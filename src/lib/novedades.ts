@@ -15,6 +15,11 @@ export interface Novedad {
 
 export const NOVEDADES: Novedad[] = [
   {
+    id: "2026-12-18-preparacion-base-propia",
+    fecha: "2026-12-18",
+    mensaje: "Preparamos una actualización específica para el servidor propio. La conexión y el traslado de registros deben completarse en el hosting antes de utilizarla.",
+  },
+  {
     id: "2026-12-18-cambio-password-servidor-propio",
     fecha: "2026-12-18",
     mensaje: "Cambiar la contraseña de una persona desde Administración ahora funciona también con tu propia base de datos, sin depender de Supabase.",

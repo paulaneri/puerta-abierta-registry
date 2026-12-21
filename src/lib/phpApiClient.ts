@@ -416,7 +416,7 @@ export class PhpApiClient {
   }
 
   from(table: string) {
-    return new PhpQueryBuilder(this.apiUrl, table);
+    return new PhpQueryBuilder(`${this.apiUrl.replace(/\/$/, '')}/rest/v1`, table);
   }
 
   async rpc(fnName: string, args?: Record<string, any>) {

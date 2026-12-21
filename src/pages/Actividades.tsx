@@ -1,3 +1,4 @@
+import { ExcelExportButton } from "@/components/ExcelExportButton";
 import { useState, useEffect } from "react";
 import { Button } from "@/components/ui/button";
 import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
@@ -270,6 +271,7 @@ const Actividades = () => {
             <p className="text-muted-foreground mt-1">
               Tablero para gestionar y organizar actividades del equipo
             </p>
+              <div className="mt-3"><ExcelExportButton rows={actividades.map(actividad => ({ ...actividad, responsableNombre: profesionales.filter(p => p.id === actividad.responsable_id).map(p => `${p.nombre} ${p.apellido}`).join(", ") }))} section="actividades" title="Actividades" /></div>
           </div>
           
           {user && (

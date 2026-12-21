@@ -1,3 +1,4 @@
+import { ExcelExportButton } from "@/components/ExcelExportButton";
 import { avisarError } from "@/lib/avisoErrores";
 import { useState, useEffect } from "react";
 import { Button } from "@/components/ui/button";
@@ -345,6 +346,7 @@ const EquipoTrabajo = () => {
               <div>
                 <h1 className="text-2xl sm:text-3xl font-bold text-foreground">Equipo de Trabajo</h1>
                 <p className="text-xs sm:text-sm text-muted-foreground mt-1">Gestiona los profesionales del centro de día</p>
+              <div className="mt-3"><ExcelExportButton rows={filteredProfesionales} section="equipo" title="Equipo de Trabajo" /></div>
               </div>
             </div>
             {userRole !== 'trabajador' && (

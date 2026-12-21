@@ -1,3 +1,4 @@
+import { ExcelExportButton } from "@/components/ExcelExportButton";
 import { useState, useEffect } from "react";
 import { Button } from "@/components/ui/button";
 import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
@@ -235,10 +236,11 @@ const Contactos = () => {
   return (
     <div className="min-h-screen bg-gradient-to-br from-primary/5 to-secondary/5 p-4 sm:p-6 space-y-6">
       {/* Header */}
-      <div className="flex justify-between items-center">
+      <div className="flex flex-wrap justify-between items-center gap-4">
         <div>
           <h1 className="text-3xl font-bold text-primary">Red de Contactos</h1>
           <p className="text-muted-foreground">Directorio para derivaciones y trabajo en red</p>
+              <div className="mt-3"><ExcelExportButton rows={filteredContactos} section="contactos" title="Contactos" /></div>
         </div>
         <Dialog open={isNewContactoOpen} onOpenChange={setIsNewContactoOpen}>
           <DialogTrigger asChild>

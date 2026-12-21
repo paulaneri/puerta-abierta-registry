@@ -1,3 +1,4 @@
+import { ExcelExportButton } from "@/components/ExcelExportButton";
 import { useState, useEffect, useRef } from "react";
 import { Button } from "@/components/ui/button";
 import { Tabs, TabsContent, TabsList, TabsTrigger } from "@/components/ui/tabs";
@@ -241,6 +242,7 @@ const Reuniones = () => {
             <p className="text-muted-foreground mt-1">
               Asignación semanal de roles para reuniones de equipo coordinador
             </p>
+              <div className="mt-3"><ExcelExportButton rows={reuniones.map(reunion => ({ ...reunion, ...Object.fromEntries(["reflexion", "coordinacion", "acta"].map(rol => [rol, reunion.asignaciones.filter(a => a.rol === rol).map(a => profesionales.filter(p => p.id === a.profesional_id).map(p => `${p.nombre} ${p.apellido}`).join(", ")).join(", ")])), asignaciones: reunion.asignaciones.map(a => ({ ...a, profesionalNombre: profesionales.filter(p => p.id === a.profesional_id).map(p => `${p.nombre} ${p.apellido}`).join(", ") })) }))} section="reuniones" title="Roles de Reuniones" /></div>
           </div>
           
           {/* Año actual */}

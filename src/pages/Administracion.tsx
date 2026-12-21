@@ -1,3 +1,4 @@
+import { ExcelExportButton } from "@/components/ExcelExportButton";
 import { useState, useEffect } from 'react';
 import { useRoles, UserProfile, UserRole } from '@/hooks/useRoles';
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from '@/components/ui/card';
@@ -521,6 +522,7 @@ export default function Administracion() {
           <p className="text-sm text-muted-foreground">
             Gestiona usuarios, permisos y configuraciones del sistema
           </p>
+          <div className="mt-3"><ExcelExportButton rows={users} section="usuarios" title="Usuarios" scope="Se descargan los usuarios que podés consultar, sin contraseñas ni datos de sesión." disabled={loading} /></div>
         </div>
         <Button
           variant="outline"
@@ -1197,6 +1199,11 @@ export default function Administracion() {
         </TabsContent>
 
         <TabsContent value="configuracion" className="space-y-6">
+          <div className="flex flex-wrap gap-3">
+            <ExcelExportButton rows={cargos} section="cargos" title="Cargos profesionales" />
+            <ExcelExportButton rows={nacionalidades} section="nacionalidades" title="Nacionalidades" />
+            <ExcelExportButton rows={lugares} section="lugares" title="Lugares" />
+          </div>
           {/* Resumen del sistema */}
           <Card>
             <CardHeader>

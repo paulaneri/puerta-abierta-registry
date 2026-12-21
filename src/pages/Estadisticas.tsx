@@ -1,3 +1,4 @@
+import { ExcelExportButton } from "@/components/ExcelExportButton";
 import { useState, useEffect } from "react";
 import { Button } from "@/components/ui/button";
 import { formatCurrency, parseLocalDate } from "@/lib/utils";
@@ -550,7 +551,7 @@ const Estadisticas = () => {
     loadStats();
   }, [currentYear]);
 
-  const exportarEvolucionExcel = () => {
+  const datosEvolucionExcel = () => {
     const { participantesPorAno, acompanamiento, contactosPorAno, trabajoCampoPorAno,
       llamadasPorAno, tramitesPorAno, entrevistasPorAno, gastosPorAno } = estadisticasGenerales;
     const { registrosPorAno } = estadisticasCentroDia;
@@ -598,14 +599,12 @@ const Estadisticas = () => {
       cdAsistieronMap[ano] ?? 0,
     ]);
 
-    const csv = [headers, ...rows].map(r => r.join(',')).join('\n');
-    const blob = new Blob(['\uFEFF' + csv], { type: 'text/csv;charset=utf-8;' });
-    const url = URL.createObjectURL(blob);
-    const a = document.createElement('a');
-    a.href = url;
-    a.download = `evolucion_anual.csv`;
-    a.click();
-    URL.revokeObjectURL(url);
+    const columns = headers.map((label, index) => ({ key: `dato${index}`, label }));
+    const allowedColumns = columns.filter(column => canViewGastos || column.label !== 'Gastos ($)');
+    return {
+      columns: allowedColumns,
+      rows: rows.map(row => Object.fromEntries(allowedColumns.map(column => [column.key, row[Number(column.key.slice(4))]]))),
+    };
   };
 
   return (
@@ -630,6 +629,35 @@ const Estadisticas = () => {
         {/* KPIs Summary - Current Year */}
         <div className="mb-4">
           <h2 className="text-xl font-bold text-foreground mb-4">Estadísticas del Año {currentYear}</h2>
+          <ExcelExportButton title={`Estadísticas ${currentYear}`} rows={[{
+            ano: currentYear, mujeresAnoActual: estadisticasGenerales.mujeresAnoActual,
+            trabajoCampoAnoActual: estadisticasGenerales.trabajoCampoAnoActual,
+            contactosAnoActual: estadisticasGenerales.contactosAnoActual,
+            mujeresAlfabetizadas: estadisticasGenerales.mujeresAlfabetizadas,
+            tramitesRealizados: estadisticasGenerales.tramitesRealizados,
+            llamadasRecibidas: estadisticasGenerales.llamadasRecibidas,
+            llamadasRealizadas: estadisticasGenerales.llamadasRealizadas,
+            entrevistasRealizadas: estadisticasGenerales.entrevistasRealizadas,
+            sensibilizacionAnoActual: estadisticasGenerales.sensibilizacionAnoActual,
+            totalRegistros: estadisticasCentroDia.totalRegistros,
+            totalEntrevistas: estadisticasCentroDia.totalEntrevistas,
+            totalMujeresAsistieron: estadisticasCentroDia.totalMujeresAsistieron,
+            ...(canViewGastos ? { totalGastos: estadisticasGenerales.totalGastos } : {}),
+          }]} columns={[
+            { key: 'ano', label: 'Año' }, { key: 'mujeresAnoActual', label: 'Participantes nuevas' },
+            { key: 'trabajoCampoAnoActual', label: 'Salidas de Trabajo de Campo' },
+            { key: 'contactosAnoActual', label: 'Contactos nuevos' },
+            { key: 'mujeresAlfabetizadas', label: 'Participantes alfabetizadas' },
+            { key: 'tramitesRealizados', label: 'Trámites realizados' },
+            { key: 'llamadasRecibidas', label: 'Llamadas recibidas' },
+            { key: 'llamadasRealizadas', label: 'Llamadas realizadas' },
+            { key: 'entrevistasRealizadas', label: 'Entrevistas realizadas' },
+            { key: 'sensibilizacionAnoActual', label: 'Eventos de Sensibilización' },
+            { key: 'totalRegistros', label: 'Registros de Centro de Día' },
+            { key: 'totalEntrevistas', label: 'Entrevistas de Centro de Día' },
+            { key: 'totalMujeresAsistieron', label: 'Asistencias de Centro de Día' },
+            ...(canViewGastos ? [{ key: 'totalGastos', label: 'Gastos' }] : []),
+          ]} scope="Se descargan los indicadores del año actual que podés consultar." />
         </div>
         <div className="grid grid-cols-[repeat(auto-fill,minmax(150px,1fr))] gap-4 mb-8">
           <Card className="bg-gradient-to-br from-primary/5 to-primary/10 border-primary/20 min-h-[140px] flex flex-col">
@@ -791,12 +819,9 @@ const Estadisticas = () => {
         </div>
 
         {/* Evolution Charts Section */}
-        <div className="mb-4 flex items-center justify-between">
+        <div className="mb-4 flex flex-wrap gap-3 items-center justify-between">
           <h2 className="text-xl font-bold text-foreground">Evolución Año a Año</h2>
-          <Button variant="outline" size="sm" onClick={exportarEvolucionExcel} className="flex items-center gap-2">
-            <Download className="h-4 w-4" />
-            Exportar a Excel
-          </Button>
+          <ExcelExportButton {...datosEvolucionExcel()} title="Evolución anual" scope="Se descargan los indicadores anuales mostrados en esta sección." />
         </div>
 
         <div className="grid grid-cols-1 lg:grid-cols-2 gap-4 sm:gap-6 md:gap-8">

@@ -1,3 +1,4 @@
+import { ExcelExportButton } from "@/components/ExcelExportButton";
 import { useState, useEffect } from "react";
 import { Link, useNavigate } from "react-router-dom";
 import { Button } from "@/components/ui/button";
@@ -192,7 +193,7 @@ const CentroDia = () => {
     <div className="min-h-screen bg-gradient-to-br from-primary/5 to-secondary/5 p-4 sm:p-6">
       <div className="max-w-7xl mx-auto space-y-6">
         <div className="flex flex-col sm:flex-row items-start sm:items-center justify-between gap-4">
-          <div className="flex items-center gap-3">
+          <div className="flex flex-wrap items-center gap-3">
             <Link to="/">
               <Button variant="outline" size="icon">
                 <ArrowLeft className="h-4 w-4" />
@@ -200,6 +201,7 @@ const CentroDia = () => {
             </Link>
             <Building2 className="h-8 w-8 text-primary" />
             <h1 className="text-2xl sm:text-3xl font-bold text-foreground">Centro de Día</h1>
+            <ExcelExportButton rows={registrosFiltrados} section="centroDia" title="Centro de Día" />
           </div>
           <Button onClick={abrirFormularioNuevo}>
             <Plus className="mr-2 h-4 w-4" />

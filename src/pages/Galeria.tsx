@@ -1,3 +1,4 @@
+import { ExcelExportButton } from "@/components/ExcelExportButton";
 import { useState, useEffect } from "react";
 import { Button } from "@/components/ui/button";
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from "@/components/ui/card";
@@ -263,6 +264,7 @@ const Galeria = () => {
             <p className="text-muted-foreground mt-1">
               Álbumes y fotos de eventos y actividades
             </p>
+              <div className="mt-3"><ExcelExportButton rows={albumes.map(album => ({ ...album, totalFotos: resumen[album.id]?.total, ultimaFoto: resumen[album.id]?.ultima }))} section="albumes" title="Galería - Álbumes" /></div>
           </div>
           
           {user && (
@@ -349,6 +351,7 @@ const Galeria = () => {
                     </Button>
                     <div>
                       <CardTitle className="text-xl">{albumSeleccionado.nombre}</CardTitle>
+                      <div className="mt-3"><ExcelExportButton rows={fotosAlbum} section="fotos" title={`Fotos - ${albumSeleccionado.nombre}`} scope="Se descarga el listado y los enlaces de las fotos de este álbum; no los archivos de imagen." disabled={loadingFotos} /></div>
                       <CardDescription className="flex items-center gap-2 mt-1">
                         <Calendar className="h-4 w-4" />
                         {format(parseISO(albumSeleccionado.fecha), "d 'de' MMMM 'de' yyyy", { locale: es })}

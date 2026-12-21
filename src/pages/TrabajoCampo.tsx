@@ -1,3 +1,4 @@
+import { ExcelExportButton } from "@/components/ExcelExportButton";
 import { useState, useEffect } from "react";
 import { Button } from "@/components/ui/button";
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from "@/components/ui/card";
@@ -212,6 +213,7 @@ const TrabajoCampo = () => {
                   Trabajo de Campo
                 </h1>
                 <p className="text-sm text-muted-foreground mt-1">Registro de actividades territoriales</p>
+              <div className="mt-3"><ExcelExportButton rows={filteredTrabajos} section="trabajoCampo" title="Trabajo de Campo" /></div>
               </div>
             </div>
             <Button onClick={() => navigate('/trabajo-campo/nuevo')} className="gap-2">

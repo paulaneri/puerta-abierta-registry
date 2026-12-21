@@ -1,3 +1,4 @@
+import { ExcelExportButton } from "@/components/ExcelExportButton";
 import { supabase } from "@/integrations/supabase/client";
 import React, { useState, useEffect } from 'react';
 import { format, startOfMonth, endOfMonth, eachDayOfInterval, isSameDay, isSameMonth, addDays } from 'date-fns';
@@ -945,6 +946,7 @@ const Calendario = () => {
       <div className="flex flex-col sm:flex-row justify-between items-start sm:items-center gap-2 mb-3">
         <h1 className="text-xl sm:text-2xl font-bold text-foreground">Calendario de Eventos</h1>
         <div className="flex flex-wrap gap-2">
+          <ExcelExportButton rows={eventos} section="calendario" title="Calendario de Eventos" scope="Se descargan los eventos registrados, incluyendo sus reglas de repetición. Las repeticiones no generan filas duplicadas." />
           {/* Selector de tipo de vista */}
           {vistaActual === 'calendario' && (
             <Select value={tipoVista} onValueChange={(v) => setTipoVista(v as TipoVista)}>

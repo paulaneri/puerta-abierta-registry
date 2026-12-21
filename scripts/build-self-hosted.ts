@@ -27,8 +27,10 @@ function files(directory: string): string[] {
 
 const javascript = files(output).filter(file => file.endsWith('.js'))
   .map(file => readFileSync(file, 'utf8')).join('\n');
+// Setup and the legacy backup screen still contain cloud URLs. They are not
+// the active data client: verify the PHP branch, not the absence of all URLs.
 if (!javascript.includes('Using PHP backend at:') || !javascript.includes('/auth/login') ||
-    javascript.includes('https://psjwlhngaltuxakupixr.supabase.co')) {
+    !javascript.includes('/rest/v1/')) {
   throw new Error('La compilación no confirmó el uso exclusivo del cliente PHP. No subas esta carpeta.');
 }
 

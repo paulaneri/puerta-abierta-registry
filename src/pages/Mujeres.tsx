@@ -1,3 +1,4 @@
+import { ExcelExportButton } from "@/components/ExcelExportButton";
 import { useState, useEffect } from "react";
 import { Button } from "@/components/ui/button";
 import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
@@ -445,6 +446,7 @@ const Mujeres = () => {
               <div>
                 <h1 className="text-2xl sm:text-3xl font-bold text-foreground">Gestión de Participantes</h1>
                 <p className="text-xs sm:text-sm text-muted-foreground mt-1">Administra las participantes registradas</p>
+              <div className="mt-3"><ExcelExportButton rows={filteredMujeres} section="participantes" title="Participantes" /></div>
               </div>
             </div>
             <Button onClick={() => navigate('/mujeres/nueva')} className="w-full sm:w-auto" size="default">

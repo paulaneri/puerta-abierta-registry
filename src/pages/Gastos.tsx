@@ -1,3 +1,4 @@
+import { ExcelExportButton } from "@/components/ExcelExportButton";
 import { useState, useEffect } from "react";
 import { Button } from "@/components/ui/button";
 import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
@@ -116,28 +117,6 @@ const Gastos = () => {
     return matchSearch && matchEtiqueta;
   });
 
-  const exportarAExcel = () => {
-    const headers = ['Fecha', 'Descripción', 'Etiqueta', 'Monto', 'Detalle de Factura'];
-    const rows = filteredGastos.map(gasto => [
-      formatDate(gasto.fecha),
-      gasto.descripcion,
-      gasto.etiqueta || '',
-      gasto.monto.toString(),
-      gasto.detalleFactura || ''
-    ]);
-    const csvContent = [headers.join(';'), ...rows.map(row => row.map(cell => { const c = /^[=+\-@\t\r]/.test(cell) ? `'${cell}` : cell; return `"${c.replace(/"/g, '""')}"`; }).join(';'))].join('\n');
-    const BOM = '\uFEFF';
-    const blob = new Blob([BOM + csvContent], { type: 'text/csv;charset=utf-8;' });
-    const url = URL.createObjectURL(blob);
-    const link = document.createElement('a');
-    link.href = url;
-    link.download = `gastos_${añoSeleccionado}.csv`;
-    document.body.appendChild(link);
-    link.click();
-    document.body.removeChild(link);
-    URL.revokeObjectURL(url);
-    toast.success('Archivo exportado correctamente');
-  };
 
   const { currentPage, totalPages, paginatedItems, goToPage, nextPage, previousPage, hasPreviousPage, hasNextPage, startIndex, endIndex, totalItems } = usePagination(filteredGastos, 50);
 
@@ -237,9 +216,7 @@ const Gastos = () => {
             <Button variant={mostrarArchivados ? "default" : "outline"} onClick={() => setMostrarArchivados(!mostrarArchivados)} className="w-full text-xs">
               {mostrarArchivados ? "Ocultar archivados" : "Mostrar archivados"}
             </Button>
-            <Button variant="outline" onClick={exportarAExcel} className="w-full gap-2 text-xs" disabled={filteredGastos.length === 0}>
-              <Download className="h-4 w-4" />Exportar
-            </Button>
+            <ExcelExportButton rows={filteredGastos} section="gastos" title="Gastos" className="w-full text-xs" disabled={loading} />
           </CardContent>
         </Card>
       </div>

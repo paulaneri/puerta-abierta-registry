@@ -1,3 +1,4 @@
+import { ExcelExportButton } from "@/components/ExcelExportButton";
 import { useState, useEffect } from "react";
 import { Button } from "@/components/ui/button";
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from "@/components/ui/card";
@@ -247,7 +248,7 @@ const Duplas = () => {
       {/* Header */}
       <header className="bg-card shadow-lg border-b">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-6">
-          <div className="flex items-center justify-between">
+          <div className="flex flex-wrap items-center justify-between gap-4">
             <div className="flex items-center gap-4">
               <Link to="/">
                 <Button variant="outline" size="sm">
@@ -258,6 +259,7 @@ const Duplas = () => {
               <div>
                 <h1 className="text-3xl font-bold text-foreground">Gestión de Duplas</h1>
                 <p className="text-muted-foreground">Administra las duplas de acompañamiento profesional</p>
+              <div className="mt-3"><ExcelExportButton rows={filteredDuplas} section="duplas" title="Duplas" /></div>
               </div>
             </div>
             <Dialog open={isDialogOpen} onOpenChange={setIsDialogOpen}>

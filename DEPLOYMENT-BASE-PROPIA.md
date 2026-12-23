@@ -13,6 +13,10 @@ archivos y que no existe la carpeta `api` en la carpeta del sitio revisada.
 Esto explica la ausencia del servicio consultado. Crear una carpeta vacía
 no lo resuelve: faltan los servicios y su configuración privada en el hosting.
 
+La usuaria también confirmó PHP 8.0 o superior para el dominio. Esto cumple
+el mínimo de las funciones PHP utilizadas, pero no comprueba PDO MySQL,
+las credenciales de conexión ni un acceso real a la base propia.
+
 La consulta de origen de hoy muestra 72 participantes, 20 profesionales,
 142 registros de Centro de Día, 1 registro de Trabajo de Campo, 471 fotos
 registradas y 4 perfiles. Son cantidades de filas, no una comprobación de
@@ -29,8 +33,8 @@ listados usarán esa base, que actualmente está vacía.
 1. Ya se recibió y comparó `puerta_registro.sql`; mantenerlo privado porque
    incluye información de una cuenta. No volver a pedirlo mientras el esquema
    del hosting no haya cambiado.
-2. Confirmar la versión PHP seleccionada para este dominio. Ya se confirmó
-   que falta `api/`; habrá que instalar sus servicios y sus reglas de direcciones
+2. PHP 8.0 o superior ya está confirmado por la usuaria. Verificar PDO MySQL
+   durante la instalación. Falta `api/`; habrá que instalar sus servicios y sus reglas de direcciones
    al mismo nivel que `index.html`, sin activar todavía el cliente PHP.
 3. Conservar una copia completa de los archivos del sitio y una exportación de
    la base propia fuera de la carpeta pública.

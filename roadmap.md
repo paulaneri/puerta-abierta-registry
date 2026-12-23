@@ -5,10 +5,10 @@
 - [x] Preparar y comprobar una compilación exclusiva para PHP que preserve configuración y archivos existentes (1.4.8, comprobada el 23/12/2026).
 - [x] Comparar el esquema MySQL recibido: faltan campos de autoría, hora límite, hijos y ubicaciones del recorrido.
 - [x] Revisar rutas, estructura y compatibilidad PHP; diagnóstico en DEPLOYMENT-BASE-PROPIA.md actualizado el 23/12/2026.
-- [ ] Preparar el traslado de registros, cuentas y archivos: espera confirmar archivos y versión PHP en el hosting; antes de activar la conexión deben resolverse los bloqueos de perfiles, paginación, documentos y permisos identificados.
+- [ ] Preparar el traslado de registros, cuentas y archivos: PHP confirmado; antes de activar la conexión deben resolverse los bloqueos de perfiles, paginación, documentos y permisos identificados, y configurar la conexión privada en el hosting.
 - [ ] Subir, importar y verificar un guardado real en MySQL: espera la instalación en el hosting; no hay acceso directo desde este entorno.
 - [x] Revisar con la usuaria la carpeta del dominio: confirmó que no hay carpeta api el 23/12/2026.
-- [ ] Confirmar la versión PHP del hosting antes de preparar la instalación de los servicios ausentes.
+- [x] Confirmar la versión PHP del hosting: la usuaria indicó PHP 8.0 o superior el 23/12/2026; falta verificar PDO MySQL al instalar los servicios.
 
 # Exportación seleccionable a Excel
 

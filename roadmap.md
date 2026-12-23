@@ -2,10 +2,12 @@
 
 - [x] Confirmar que el sitio online usa Supabase y que el servicio PHP no está disponible.
 - [x] Consultar cantidades de registros de origen sin modificarlos.
-- [ ] Preparar y comprobar una compilación exclusiva para PHP que preserve configuración y archivos existentes.
+- [x] Preparar y comprobar una compilación exclusiva para PHP que preserve configuración y archivos existentes (1.4.8, comprobada el 23/12/2026).
 - [x] Comparar el esquema MySQL recibido: faltan campos de autoría, hora límite, hijos y ubicaciones del recorrido.
-- [ ] Preparar el traslado de registros, cuentas y archivos: espera la comparación del esquema y el acceso de la usuaria al hosting.
+- [x] Revisar rutas, estructura y compatibilidad PHP; diagnóstico en DEPLOYMENT-BASE-PROPIA.md actualizado el 23/12/2026.
+- [ ] Preparar el traslado de registros, cuentas y archivos: espera confirmar archivos y versión PHP en el hosting; antes de activar la conexión deben resolverse los bloqueos de perfiles, paginación, documentos y permisos identificados.
 - [ ] Subir, importar y verificar un guardado real en MySQL: espera la instalación en el hosting; no hay acceso directo desde este entorno.
+- [ ] Revisar con la usuaria la carpeta del dominio: confirmó acceso al administrador de archivos; espera confirmar si existe api/auth.php junto al index.html del sitio.
 
 # Exportación seleccionable a Excel
 

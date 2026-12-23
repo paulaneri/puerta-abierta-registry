@@ -30,7 +30,7 @@ const javascript = files(output).filter(file => file.endsWith('.js'))
 // Setup and the legacy backup screen still contain cloud URLs. They are not
 // the active data client: verify the PHP branch, not the absence of all URLs.
 if (!javascript.includes('Using PHP backend at:') || !javascript.includes('/auth/login') ||
-    !javascript.includes('/rest/v1/')) {
+    !javascript.includes('/rest/v1')) {
   throw new Error('La compilación no confirmó el uso exclusivo del cliente PHP. No subas esta carpeta.');
 }
 

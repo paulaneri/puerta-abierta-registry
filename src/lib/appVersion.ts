@@ -202,6 +202,17 @@ export const VERSIONS: AppVersion[] = [
       "Se preservan la configuración privada y los archivos existentes; no se ejecutan importaciones automáticamente",
     ],
   },
+  {
+    version: "1.4.8",
+    date: "2026-12-23",
+    title: "Verificación del paquete para la base propia",
+    description: "Corrección de la comprobación del paquete PHP. No conecta ni traslada datos automáticamente.",
+    type: "hotfix",
+    changes: [
+      "La preparación reconoce la dirección REST del cliente PHP sin rechazar una compilación válida",
+      "Revisión de requisitos pendientes antes de conectar la base propia",
+    ],
+  },
   // {
   //   version: "1.4.0",
   //   date: "2026-XX-XX",

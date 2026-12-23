@@ -1,6 +1,6 @@
 # Conectar Puerta Abierta a la base propia
 
-## Situación comprobada el 18/12/2026
+## Situación comprobada el 23/12/2026
 
 La versión online consultada en `registro.puertaabiertarecreando.org.ar`
 utiliza el cliente de Supabase. La solicitud a `/api/auth/session` devuelve
@@ -8,20 +8,69 @@ una página de «No encontrado», no la respuesta del servicio PHP.
 La usuaria confirmó que su base MySQL tiene tablas pero no registros.
 No se ha accedido a esa base ni se ha importado información.
 
+La consulta de origen de hoy muestra 72 participantes, 20 profesionales,
+142 registros de Centro de Día, 1 registro de Trabajo de Campo, 471 fotos
+registradas y 4 perfiles. Son cantidades de filas, no una comprobación de
+que los archivos de fotos se hayan copiado. El archivo JavaScript online
+incluye 1.4.7, pero no el cliente PHP: la versión por sí sola no demuestra
+que la aplicación utilice MySQL.
+
 Una actualización de archivos **no traslada los datos**. No cambiar la aplicación
 a PHP hasta preparar los registros y las cuentas en MySQL: el ingreso y los
 listados usarán esa base, que actualmente está vacía.
 
 ## Lo que necesitamos antes del traslado
 
-1. En phpMyAdmin, seleccionar la base propia → Exportar → Personalizado.
-2. Elegir SQL y «Solo estructura», sin datos. Adjuntar ese archivo para comparar
-   columnas, tipos y relaciones. No compartir contraseñas ni `api/config.php`.
+1. Ya se recibió y comparó `puerta_registro.sql`; mantenerlo privado porque
+   incluye información de una cuenta. No volver a pedirlo mientras el esquema
+   del hosting no haya cambiado.
+2. Revisar en el administrador de archivos del hosting que `api/` esté al mismo
+   nivel que `index.html`. La respuesta 404 de `/api/auth/session` no distingue
+   entre servicios ausentes y reglas de direcciones mal instaladas.
 3. Conservar una copia completa de los archivos del sitio y una exportación de
    la base propia fuera de la carpeta pública.
 4. Confirmar en el hosting que existe `api/config.php` con la conexión a la
    base deseada. Quien administra el hosting debe verificarla allí; nunca
    incluir sus credenciales en el código del navegador ni en un ZIP público.
+
+## Diferencias de estructura confirmadas
+
+El archivo MySQL recibido contiene las tablas operativas, pero le faltan:
+
+- `actividades.hora_limite`.
+- `mujeres.hijos_detalle`.
+- `trabajo_campo.ubicaciones`.
+- `creado_por` en `albumes`, `cargos_profesionales`, `centro_dia`,
+  `contactos`, `duplas_acompanamiento`, `equipo`, `etiquetas_gastos`,
+  `eventos`, `fotos_album`, `gastos`, `lugares`, `mujeres`,
+  `nacionalidades`, `reuniones_semanales` y `trabajo_campo`.
+
+No ejecutar ALTER ni importar datos sin respaldo y comprobación del esquema
+actual del hosting. Estos campos deben incorporarse conservando las tablas.
+
+## Incompatibilidades PHP que deben resolverse antes de activar MySQL
+
+- `useRoles` consulta y modifica `user_roles`, pero el router PHP bloquea
+  esa tabla y no tiene el endpoint administrativo indicado en sus comentarios.
+  No quitar el bloqueo: implementar lectura propia y acciones de administración
+  autorizadas antes de probar acceso y perfiles.
+- La gestión de perfiles escribe en `profiles`, pero la configuración PHP
+  actual no permite esas operaciones. La configuración privada del hosting
+  no está incluida en el paquete y no se debe sobrescribir para arreglarlo.
+- La galería pagina con `.range()`; el cliente PHP no lo implementa.
+  La descarga de documentos utiliza `.createSignedUrl()`, también ausente.
+  Las alternativas deben conservar la privacidad y probarse con archivos reales.
+- La pantalla de respaldo apunta directamente a una función de Supabase.
+  No usar ese botón como respaldo de MySQL; tomar el respaldo desde phpMyAdmin
+  hasta disponer de una alternativa verificada para el hosting.
+- Revisar permisos por registro: el borrado PHP de Trabajo de Campo no filtra
+  autoría para trabajador, y varias operaciones de coordinador están bloqueadas.
+  No asumir que los permisos del entorno de Supabase se trasladan solos.
+- El código actual usa `str_starts_with`, que requiere PHP 8.0 o superior,
+  además de PDO MySQL. Verificar una versión mantenida de PHP en el hosting.
+
+Esta revisión es de código; no equivale a probar estos servicios en el servidor
+propio. Mantener la aplicación conectada al origen hasta resolver estos puntos.
 
 ## Orden de trabajo
 
@@ -65,8 +114,8 @@ ellas en lugar de reemplazarlas a ciegas.
 
 ## Estado
 
-La preparación de archivos es independiente del traslado. La comparación
-MySQL espera el archivo «Solo estructura»; la instalación, importación y
-comprobación real esperan acciones de la usuaria o de quien administra su
+La preparación de archivos es independiente del traslado. El esquema recibido
+ya está comparado. Resolver las incompatibilidades PHP antes de activar la
+conexión; la instalación, importación y comprobación real requieren acceso al
 hosting. No se debe anunciar que los datos ya están en MySQL antes de
 verificarlos allí.

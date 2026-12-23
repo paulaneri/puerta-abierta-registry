@@ -8,6 +8,11 @@ una página de «No encontrado», no la respuesta del servicio PHP.
 La usuaria confirmó que su base MySQL tiene tablas pero no registros.
 No se ha accedido a esa base ni se ha importado información.
 
+La usuaria confirmó el 23/12/2026 que puede entrar al administrador de
+archivos y que no existe la carpeta `api` en la carpeta del sitio revisada.
+Esto explica la ausencia del servicio consultado. Crear una carpeta vacía
+no lo resuelve: faltan los servicios y su configuración privada en el hosting.
+
 La consulta de origen de hoy muestra 72 participantes, 20 profesionales,
 142 registros de Centro de Día, 1 registro de Trabajo de Campo, 471 fotos
 registradas y 4 perfiles. Son cantidades de filas, no una comprobación de
@@ -24,13 +29,14 @@ listados usarán esa base, que actualmente está vacía.
 1. Ya se recibió y comparó `puerta_registro.sql`; mantenerlo privado porque
    incluye información de una cuenta. No volver a pedirlo mientras el esquema
    del hosting no haya cambiado.
-2. Revisar en el administrador de archivos del hosting que `api/` esté al mismo
-   nivel que `index.html`. La respuesta 404 de `/api/auth/session` no distingue
-   entre servicios ausentes y reglas de direcciones mal instaladas.
+2. Confirmar la versión PHP seleccionada para este dominio. Ya se confirmó
+   que falta `api/`; habrá que instalar sus servicios y sus reglas de direcciones
+   al mismo nivel que `index.html`, sin activar todavía el cliente PHP.
 3. Conservar una copia completa de los archivos del sitio y una exportación de
    la base propia fuera de la carpeta pública.
-4. Confirmar en el hosting que existe `api/config.php` con la conexión a la
-   base deseada. Quien administra el hosting debe verificarla allí; nunca
+4. Preparar en el hosting `api/config.php` con la conexión a la base deseada,
+   dado que no existe la carpeta `api`. Quien administra el hosting debe
+   configurar sus valores allí; nunca
    incluir sus credenciales en el código del navegador ni en un ZIP público.
 
 ## Diferencias de estructura confirmadas
